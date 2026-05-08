@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Health Check — One7 AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1B3472;
+  --teal:#2AB5A0;
+  --purple:#6B3FA0;
+  --bg:#F7F9FC;
+  --white:#FFFFFF;
+  --text:#2C3E50;
+  --text-light:#5A6779;
+  --border:#E1E8F0;
+  --success:#10B981;
+  --warning:#F59E0B;
+  --danger:#EF4444;
+  --shadow-sm:0 1px 2px rgba(27,52,114,.05);
+  --shadow:0 4px 12px rgba(27,52,114,.08);
+  --shadow-lg:0 10px 25px rgba(27,52,114,.12);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Sarabun',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  font-size:15px;
+  -webkit-font-smoothing:antialiased;
+}
+
+.container{
+  max-width:880px;
+  margin:0 auto;
+  padding:24px 16px 80px;
+}
+
+/* ============= HEADER ============= */
+.header{
+  background:linear-gradient(135deg,var(--navy) 0%,var(--purple) 100%);
+  color:#fff;
+  padding:36px 28px;
+  border-radius:16px;
+  margin-bottom:24px;
+  box-shadow:var(--shadow-lg);
+  position:relative;
+  overflow:hidden;
+}
+.header::before{
+  content:'';
+  position:absolute;
+  top:-50%;
+  right:-20%;
+  width:300px;
+  height:300px;
+  background:radial-gradient(circle,rgba(42,181,160,.25) 0%,transparent 70%);
+  border-radius:50%;
+}
+.brand{
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:3px;
+  opacity:.9;
+  margin-bottom:6px;
+}
+.title-main{
+  font-size:32px;
+  font-weight:700;
+  margin-bottom:8px;
+  letter-spacing:-.5px;
+}
+.title-sub{
+  font-size:17px;
+  font-weight:400;
+  opacity:.95;
+  margin-bottom:18px;
+}
+.meta-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-top:16px;
+  position:relative;
+  z-index:2;
+}
+.meta-item{
+  background:rgba(255,255,255,.15);
+  backdrop-filter:blur(8px);
+  padding:8px 14px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:500;
+}
+
+/* ============= SECTION ============= */
+.section{
+  background:var(--white);
+  border-radius:14px;
+  padding:24px 24px 16px;
+  margin-bottom:18px;
+  box-shadow:var(--shadow);
+  border-left:4px solid var(--teal);
+}
+.section-tag{
+  display:inline-block;
+  background:var(--bg);
+  color:var(--navy);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  padding:4px 10px;
+  border-radius:6px;
+  margin-bottom:8px;
+}
+.section-title{
+  font-size:20px;
+  font-weight:700;
+  color:var(--navy);
+  margin-bottom:6px;
+}
+.section-desc{
+  font-size:13px;
+  color:var(--text-light);
+  margin-bottom:20px;
+}
+
+/* ============= QUESTION ============= */
+.question{
+  margin-bottom:24px;
+  padding-bottom:20px;
+  border-bottom:1px dashed var(--border);
+}
+.question:last-child{border-bottom:none;padding-bottom:0;margin-bottom:0}
+.q-label{
+  display:block;
+  font-size:15px;
+  font-weight:600;
+  color:var(--navy);
+  margin-bottom:6px;
+  line-height:1.5;
+}
+.q-required{color:var(--danger);font-weight:700;margin-left:4px}
+.q-hint{
+  font-size:12.5px;
+  color:var(--text-light);
+  margin-bottom:12px;
+  font-style:italic;
+}
+
+/* ============= INPUTS ============= */
+.text-input,.textarea-input{
+  width:100%;
+  padding:12px 14px;
+  border:1.5px solid var(--border);
+  border-radius:10px;
+  font-family:inherit;
+  font-size:14.5px;
+  color:var(--text);
+  background:#FAFBFD;
+  transition:all .2s;
+}
+.text-input:focus,.textarea-input:focus{
+  outline:none;
+  border-color:var(--teal);
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(42,181,160,.12);
+}
+.textarea-input{
+  min-height:80px;
+  resize:vertical;
+  line-height:1.6;
+}
+.input-required{border-color:rgba(239,68,68,.3);background:#FEF6F6}
+.input-required:focus{border-color:var(--danger)}
+
+/* ============= CHECKBOX / RADIO ============= */
+.option-list{display:flex;flex-direction:column;gap:8px}
+.option{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  padding:12px 14px;
+  border:1.5px solid var(--border);
+  border-radius:10px;
+  cursor:pointer;
+  transition:all .15s;
+  background:#FAFBFD;
+  user-select:none;
+}
+.option:hover{border-color:var(--teal);background:#F0FBF8}
+.option.selected{
+  border-color:var(--teal);
+  background:#E6F8F4;
+}
+.option input[type=checkbox],
+.option input[type=radio]{
+  margin-top:3px;
+  accent-color:var(--teal);
+  cursor:pointer;
+  flex-shrink:0;
+}
+.option-text{
+  font-size:14px;
+  color:var(--text);
+  flex:1;
+  line-height:1.5;
+}
+.option-other{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 14px;
+  border:1.5px dashed var(--border);
+  border-radius:10px;
+  background:#FAFBFD;
+}
+.option-other label{font-size:14px;color:var(--text-light);white-space:nowrap}
+.option-other input{
+  flex:1;
+  border:none;
+  background:transparent;
+  outline:none;
+  font-family:inherit;
+  font-size:14px;
+  color:var(--text);
+  padding:4px 0;
+  border-bottom:1px solid var(--border);
+}
+
+/* ============= RANKING (Drag and Drop) ============= */
+.ranking-wrap{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  margin-top:8px;
+}
+@media(max-width:680px){
+  .ranking-wrap{grid-template-columns:1fr}
+}
+.ranking-col{
+  border:1.5px solid var(--border);
+  border-radius:12px;
+  padding:14px;
+  background:#FAFBFD;
+  min-height:200px;
+}
+.ranking-col-title{
+  font-size:13px;
+  font-weight:700;
+  color:var(--navy);
+  margin-bottom:10px;
+  padding-bottom:8px;
+  border-bottom:2px solid var(--bg);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.ranking-col-title .count{
+  font-size:11px;
+  background:var(--teal);
+  color:#fff;
+  padding:2px 8px;
+  border-radius:10px;
+}
+.ranking-list{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  min-height:120px;
+}
+.rank-item{
+  background:#fff;
+  border:1.5px solid var(--border);
+  border-radius:8px;
+  padding:9px 12px;
+  font-size:13.5px;
+  cursor:grab;
+  transition:all .15s;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  line-height:1.4;
+}
+.rank-item:hover{border-color:var(--teal)}
+.rank-item.dragging{opacity:.5;cursor:grabbing}
+.rank-item.in-priority{
+  background:linear-gradient(90deg,#E6F8F4,#fff);
+  border-color:var(--teal);
+  font-weight:500;
+}
+.rank-num{
+  flex-shrink:0;
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  background:var(--teal);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:12px;
+  font-weight:700;
+}
+.rank-text{flex:1}
+.rank-actions{
+  display:flex;
+  gap:4px;
+}
+.rank-btn{
+  background:transparent;
+  border:1px solid var(--border);
+  border-radius:6px;
+  width:24px;
+  height:24px;
+  cursor:pointer;
+  font-size:11px;
+  color:var(--text-light);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:all .15s;
+}
+.rank-btn:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
+.empty-hint{
+  color:var(--text-light);
+  font-size:13px;
+  font-style:italic;
+  text-align:center;
+  padding:20px 0;
+}
+.priority-slot{
+  border:1.5px dashed var(--border);
+  border-radius:8px;
+  padding:9px 12px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:#fff;
+  min-height:42px;
+}
+.priority-slot.has-item{
+  border-style:solid;
+  border-color:var(--teal);
+  background:linear-gradient(90deg,#E6F8F4,#fff);
+}
+.priority-slot.drop-target{background:#D1F5EE;border-color:var(--teal)}
+
+/* ============= ACCORDION (D3) ============= */
+.accordion-wrap{display:flex;flex-direction:column;gap:8px}
+.accordion-item{
+  border:1.5px solid var(--border);
+  border-radius:10px;
+  overflow:hidden;
+  background:#FAFBFD;
+}
+.accordion-header{
+  padding:14px 16px;
+  cursor:pointer;
+  font-size:14.5px;
+  font-weight:600;
+  color:var(--navy);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#fff;
+  transition:all .15s;
+  user-select:none;
+}
+.accordion-header:hover{background:#F0FBF8}
+.accordion-header.active{background:#E6F8F4;border-bottom:1px solid var(--border)}
+.accordion-icon{
+  transition:transform .25s;
+  font-size:12px;
+  color:var(--teal);
+}
+.accordion-header.active .accordion-icon{transform:rotate(90deg)}
+.accordion-body{
+  display:none;
+  padding:14px 16px 16px;
+  background:#FAFBFD;
+}
+.accordion-body.show{display:block}
+.accordion-body .option{margin-bottom:6px}
+.accordion-body .option-other{margin-top:6px}
+.acc-count{
+  font-size:11px;
+  font-weight:500;
+  color:var(--text-light);
+  margin-left:auto;
+  margin-right:10px;
+}
+.acc-count.has-checked{
+  background:var(--teal);
+  color:#fff;
+  padding:2px 8px;
+  border-radius:10px;
+}
+
+/* ============= D2 PAIN POINT ============= */
+.pain-block{
+  background:#FAFBFD;
+  border:1.5px solid var(--border);
+  border-radius:10px;
+  padding:14px;
+  margin-bottom:10px;
+}
+.pain-label{
+  font-size:13px;
+  font-weight:600;
+  color:var(--navy);
+  margin-bottom:8px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.pain-num{
+  background:var(--purple);
+  color:#fff;
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:11px;
+  font-weight:700;
+}
+.pain-block.special{border-color:var(--purple);background:#F8F4FB}
+.pain-block.special .pain-num{background:var(--teal)}
+
+/* ============= SUBMIT ============= */
+.submit-section{
+  text-align:center;
+  margin-top:32px;
+}
+.submit-btn{
+  background:linear-gradient(135deg,var(--navy),var(--purple));
+  color:#fff;
+  border:none;
+  padding:16px 48px;
+  font-size:16px;
+  font-weight:700;
+  font-family:inherit;
+  border-radius:12px;
+  cursor:pointer;
+  box-shadow:var(--shadow);
+  transition:all .2s;
+  letter-spacing:.5px;
+}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.submit-btn:active{transform:translateY(0)}
+.submit-btn:disabled{opacity:.6;cursor:not-allowed}
+
+/* ============= SUCCESS PAGE ============= */
+.success-page{display:none;text-align:center;padding:60px 20px}
+.success-icon{
+  width:80px;
+  height:80px;
+  background:linear-gradient(135deg,var(--teal),var(--success));
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 24px;
+  font-size:42px;
+  color:#fff;
+}
+.success-title{font-size:26px;font-weight:700;color:var(--navy);margin-bottom:12px}
+.success-desc{font-size:15px;color:var(--text-light);max-width:480px;margin:0 auto}
+
+/* ============= FOOTER ============= */
+.footer{
+  text-align:center;
+  margin-top:40px;
+  padding-top:20px;
+  font-size:12.5px;
+  color:var(--text-light);
+}
+.footer strong{color:var(--navy)}
+
+/* ============= RESPONSIVE ============= */
+@media(max-width:560px){
+  .container{padding:12px 12px 60px}
+  .header{padding:24px 18px;border-radius:12px}
+  .title-main{font-size:24px}
+  .title-sub{font-size:15px}
+  .section{padding:18px 16px 12px}
+  .section-title{font-size:17px}
+  .submit-btn{padding:14px 36px;font-size:15px}
+}
+</style>
+</head>
+<body>
+<div class="container" id="surveyContainer">
+
+<!-- ============= HEADER ============= -->
+<div class="header">
+  <div class="brand">ONE 7 AI</div>
+  <h1 class="title-main">🤖 AI Health Check</h1>
+  <p class="title-sub">ตรวจสอบความต้องการใช้งาน AI สำหรับองค์กรของท่าน</p>
+  <div class="meta-row">
+    <span class="meta-item">⏱ ใช้เวลา 5-7 นาที</span>
+    <span class="meta-item">🔒 ข้อมูลเป็นความลับ</span>
+    <span class="meta-item">🎯 เพื่อออกแบบ Solution ตรงความต้องการ</span>
+  </div>
+</div>
+
+<!-- ============= SECTION A ============= -->
+<div class="section">
+  <span class="section-tag">ส่วน A</span>
+  <h2 class="section-title">ข้อมูลผู้ตอบ</h2>
+  <p class="section-desc">A1-A2 ไม่บังคับกรอก ตามสะดวก · A3 จำเป็นต้องระบุชื่อบริษัท</p>
+
+  <div class="question">
+    <label class="q-label" for="a1">A1. ชื่อ-นามสกุล <span class="q-hint" style="display:inline">(Optional)</span></label>
+    <input type="text" id="a1" name="a1" class="text-input" placeholder="เช่น สมชาย ใจดี">
+  </div>
+
+  <div class="question">
+    <label class="q-label" for="a2">A2. ตำแหน่ง <span class="q-hint" style="display:inline">(Optional)</span></label>
+    <input type="text" id="a2" name="a2" class="text-input" placeholder="เช่น CEO, Head of Operations">
+  </div>
+
+  <div class="question">
+    <label class="q-label" for="a3">A3. บริษัท/องค์กร <span class="q-required">*</span></label>
+    <p class="q-hint">จำเป็นต้องระบุ เพื่อให้ทีมงานสามารถจัดเตรียมข้อเสนอสำหรับท่านได้อย่างถูกต้อง</p>
+    <input type="text" id="a3" name="a3" class="text-input input-required" placeholder="ระบุชื่อบริษัทของท่าน" required>
+  </div>
+
+  <div class="question">
+    <label class="q-label">A4. บทบาทของท่านในองค์กร</label>
+    <p class="q-hint">เลือกได้หลายข้อ</p>
+    <div class="option-list" id="a4-list">
+      <label class="option"><input type="checkbox" name="a4" value="เจ้าของกิจการ / ผู้ก่อตั้ง"><span class="option-text">เจ้าของกิจการ / ผู้ก่อตั้ง</span></label>
+      <label class="option"><input type="checkbox" name="a4" value="ผู้บริหารระดับสูง (CEO, MD, รองกรรมการผู้จัดการ)"><span class="option-text">ผู้บริหารระดับสูง (CEO, MD, รองกรรมการผู้จัดการ)</span></label>
+      <label class="option"><input type="checkbox" name="a4" value="ผู้บริหารสายงาน (Head of / Director / VP)"><span class="option-text">ผู้บริหารสายงาน (Head of / Director / VP)</span></label>
+      <label class="option"><input type="checkbox" name="a4" value="ผู้จัดการฝ่าย / Senior Manager"><span class="option-text">ผู้จัดการฝ่าย / Senior Manager</span></label>
+    </div>
+    <div class="option-other" style="margin-top:8px">
+      <label for="a4-other">อื่นๆ:</label>
+      <input type="text" id="a4-other" name="a4-other" placeholder="โปรดระบุ">
+    </div>
+  </div>
+</div>
+
+<!-- ============= SECTION B ============= -->
+<div class="section">
+  <span class="section-tag">ส่วน B</span>
+  <h2 class="section-title">ความพร้อมด้าน AI ขององค์กร</h2>
+  <p class="section-desc">ระดับการใช้งาน AI ปัจจุบันขององค์กรท่าน</p>
+
+  <div class="question">
+    <label class="q-label">B1. ระดับการใช้งาน AI ในองค์กรปัจจุบัน</label>
+    <p class="q-hint">เลือก 1 ข้อที่ตรงที่สุด</p>
+    <div class="option-list" id="b1-list">
+      <label class="option"><input type="radio" name="b1" value="ยังไม่เคยใช้ AI ในองค์กร แต่เริ่มสนใจ"><span class="option-text">ยังไม่เคยใช้ AI ในองค์กร แต่เริ่มสนใจ</span></label>
+      <label class="option"><input type="radio" name="b1" value="พนักงานบางคนใช้ AI ส่วนตัว แต่ยังไม่เป็นทางการ"><span class="option-text">พนักงานบางคนใช้ AI ส่วนตัว (ChatGPT, Claude ฯลฯ) แต่ยังไม่เป็นทางการ</span></label>
+      <label class="option"><input type="radio" name="b1" value="ใช้ AI ในบางงาน/บางแผนก แต่ไม่เป็นระบบ"><span class="option-text">ใช้ AI ในบางงาน / บางแผนก แต่ยังไม่เป็นระบบ</span></label>
+      <label class="option"><input type="radio" name="b1" value="มีการใช้ AI อย่างเป็นระบบในบางฝ่าย"><span class="option-text">มีการใช้ AI อย่างเป็นระบบในบางฝ่าย มีแนวทางของบริษัท</span></label>
+      <label class="option"><input type="radio" name="b1" value="ใช้ AI เป็นเครื่องมือหลักในหลายแผนก"><span class="option-text">ใช้ AI เป็นเครื่องมือหลักในหลายแผนกทั่วทั้งองค์กร</span></label>
+    </div>
+    <div class="option-other" style="margin-top:8px">
+      <label for="b1-other">อื่นๆ:</label>
+      <input type="text" id="b1-other" name="b1-other" placeholder="เช่น มีโปรเจกต์ AI/หุ่นยนต์เฉพาะทาง">
+    </div>
+  </div>
+
+  <div class="question">
+    <label class="q-label">B2. เครื่องมือ AI ที่องค์กรหรือทีมเคยใช้</label>
+    <p class="q-hint">เลือกได้หลายข้อ</p>
+    <div class="option-list" id="b2-list">
+      <label class="option"><input type="checkbox" name="b2" value="ChatGPT (OpenAI)"><span class="option-text">ChatGPT (OpenAI)</span></label>
+      <label class="option"><input type="checkbox" name="b2" value="Claude (Anthropic)"><span class="option-text">Claude (Anthropic)</span></label>
+      <label class="option"><input type="checkbox" name="b2" value="Google Gemini"><span class="option-text">Google Gemini</span></label>
+      <label class="option"><input type="checkbox" name="b2" value="Microsoft Copilot"><span class="option-text">Microsoft Copilot</span></label>
+      <label class="option"><input type="checkbox" name="b2" value="AI เฉพาะทาง / Custom AI"><span class="option-text">AI เฉพาะทาง / Custom AI ที่พัฒนาเอง</span></label>
+      <label class="option"><input type="checkbox" name="b2" value="ยังไม่เคยใช้เครื่องมือใดเลย"><span class="option-text">ยังไม่เคยใช้เครื่องมือใดเลย</span></label>
+    </div>
+    <div class="option-other" style="margin-top:8px">
+      <label for="b2-other">อื่นๆ:</label>
+      <input type="text" id="b2-other" name="b2-other" placeholder="โปรดระบุ">
+    </div>
+  </div>
+</div>
+
+
+
+
+<!-- ============= SECTION C ============= -->
+<div class="section">
+  <span class="section-tag">ส่วน C</span>
+  <h2 class="section-title">ทิศทางและเป้าหมายในการนำ AI มาใช้</h2>
+  <p class="section-desc">หัวใจของการคัดกรอง — ช่วยให้ทีมงานออกแบบข้อเสนอที่ตรงกับท่าน</p>
+
+  <!-- C1 -->
+  <div class="question">
+    <label class="q-label">C1. ด้านที่ท่านสนใจนำ AI มาใช้</label>
+    <p class="q-hint">ติ๊กข้อที่สนใจ (ไม่จำกัด) → ลาก/กดปุ่มลูกศรเพื่อเรียงลำดับความสำคัญ Top 3</p>
+    <div class="ranking-wrap">
+      <div class="ranking-col">
+        <div class="ranking-col-title">📋 ตัวเลือกทั้งหมด <span class="count" id="c1-total">8</span></div>
+        <div class="ranking-list" id="c1-options" data-question="c1">
+          <div class="rank-item" draggable="true" data-value="การขายและการตลาด"><span class="rank-text">📈 การขายและการตลาด (เพิ่มยอดขาย / ทำการตลาดแม่นยำขึ้น)</span><div class="rank-actions"><button type="button" class="rank-btn" onclick="addToPriority(this)">→</button></div></div>
+          <div class="rank-item" draggable="true" data-value="การผลิตและปฏิบัติการ"><span class="rank-text">🏭 การผลิตและปฏิบัติการ (เพิ่มประสิทธิภาพการผลิต / ลดของเสีย)</span><div class="rank-actions"><button type="button" class="rank-btn" onclick="addToPriority(this)">→</button></div></div>
+          <div class="rank-item" draggable="true" data-value="การบริการลูกค้า"><span class="rank-text">💬 การบริการลูกค้า (AI Call Center / Chatbot / LINE OA)</span><div class="rank-actions"><button type="button" class="rank-btn" onclick="addToPriority(this)">→</button></div></div>
+          <div class="rank-item" draggable="true" data-value="บัญชีและการเงิน"><span class="rank-text">💰 บัญชีและการเงิน (ตรวจเอกสาร / วิเคราะห์งบ / ป้องกันการทุจริต)</span><div class="rank-actions"><button type="button" class="rank-btn" onclick="addToPriority(this)">→</button></div></div>
+          <div class="rank-item" draggable="true" data-value="จัดซื้อและ Supply Chain"><span class="rank-text">🚚 จัดซื้อและ Supply Chain (เปรียบเทียบราคา / ประเมิน Supplier)</span><div class="rank-actions"><button type="button" class="rank-btn" onclick="addToPriority(this)">→</button></div></div>
+          <div class="rank-item" draggable="true" data-value="ทรัพยากรบุคคล"><span class="rank-text">👥 ทรัพยากรบุคคล (คัดกรอง Resume / HR Chatbot / วิเคราะห์ผลงาน)</span><div class="rank-actions"><button type="button" class="rank-btn" onclick="addToPriority(this)">→</button></div></div>
+          <div class="rank-item" draggable="true" data-value="การบริหารเอกสารและสื่อสารภายใน"><span class="rank-text">📄 การบริหารเอกสารและสื่อสารภายใน (สรุปประชุม / ค้นหาเอกสาร)</span><div class="rank-actions"><button type="button" class="rank-btn" onclick="addToPriority(this)">→</button></div></div>
+          <div class="rank-item" draggable="true" data-value="การวิเคราะห์ข้อมูลเพื่อตัดสินใจ"><span class="rank-text">📊 การวิเคราะห์ข้อมูลเพื่อตัดสินใจ (Dashboard / Insight / Forecast)</span><div class="rank-actions"><button type="button" class="rank-btn" onclick="addToPriority(this)">→</button></div></div>
+        </div>
+        <div class="option-other" style="margin-top:10px">
+          <label>+ เพิ่มอื่นๆ:</label>
+          <input type="text" id="c1-other" placeholder="พิมพ์แล้วกด Enter" onkeypress="addCustomOption(event,'c1-options')">
+        </div>
+      </div>
+      <div class="ranking-col">
+        <div class="ranking-col-title">🎯 อันดับความสำคัญ <span class="count" id="c1-count">0/3</span></div>
+        <div class="ranking-list" id="c1-priority" data-question="c1-priority">
+          <div class="priority-slot" data-rank="1"><span class="rank-num">1</span><span class="rank-text empty-hint" style="text-align:left;padding:0">คลิก → จากรายการซ้าย หรือลากมาวาง</span></div>
+          <div class="priority-slot" data-rank="2"><span class="rank-num">2</span><span class="rank-text empty-hint" style="text-align:left;padding:0">อันดับ 2</span></div>
+          <div class="priority-slot" data-rank="3"><span class="rank-num">3</span><span class="rank-text empty-hint" style="text-align:left;padding:0">อันดับ 3</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C2 -->
+  <div class="question">
+    <label class="q-label">C2. เป้าหมายหลักที่คาดหวังจากการนำ AI มาใช้</label>
+    <p class="q-hint">ติ๊กข้อที่ต้องการ → เรียงลำดับ Top 3</p>
+    <div class="ranking-wrap">
+      <div class="ranking-col">
+        <div class="ranking-col-title">📋 ตัวเลือกทั้งหมด <span class="count" id="c2-total">8</span></div>
+        <div class="ranking-list" id="c2-options" data-question="c2">
+          <div class="rank-item" draggable="true" data-value="เพิ่มรายได้ / ยอดขาย"><span class="rank-text">📈 เพิ่มรายได้ / ยอดขาย</span><div class="rank-actions"><button type="button" class="rank-btn" onclick="addToPriority(this)">→</button></div></div>
+          <div class="rank-item" draggable="true" data-value="ลดต้นทุนการดำเนินงาน"><span class="rank-text">💰 ลดต้นทุนการดำเนินงาน</span><div class="rank-actions"><button type="button" class="rank-btn" onclick="addToPriority(this)">→</button></div></div>
+          <div class="rank-item" draggable="true" data-value="ลดงานซ้ำๆ ของพนักงาน"><span class="rank-text">⚙️ ลดงานซ้ำๆ ของพนักงาน ให้ทำงานที่ใช้ความคิดมากขึ้น</span><div class="rank-actions"><button type="button" class="rank-btn" onclick="addToPriority(this)">→</button></div></div>
+          <div class="rank-item" draggable="true" data-value="ทำงานเร็วขึ้น"><span class="rank-text">⚡ ทำงานเร็วขึ้น ตอบสนองลูกค้าได้ทันที</span><div class="rank-actions"><button type="button" class="rank-btn" onclick="addToPriority(this)">→</button></div></div>
+          <div class="rank-item" draggable="true" data-value="ลดการพึ่งพาคน"><span class="rank-text">🤖 ลดการพึ่งพาคน / ลดจำนวนพนักงาน</span><div class="rank-actions"><button type="button" class="rank-btn" onclick="addToPriority(this)">→</button></div></div>
+          <div class="rank-item" draggable="true" data-value="เพิ่มคุณภาพและความแม่นยำ"><span class="rank-text">✅ เพิ่มคุณภาพและความแม่นยำในการทำงาน</span><div class="rank-actions"><button type="button" class="rank-btn" onclick="addToPriority(this)">→</button></div></div>
+          <div class="rank-item" draggable="true" data-value="ลดความเสี่ยง / ป้องกันการทุจริต"><span class="rank-text">🛡️ ลดความเสี่ยง / ป้องกันการทุจริต</span><div class="rank-actions"><button type="button" class="rank-btn" onclick="addToPriority(this)">→</button></div></div>
+          <div class="rank-item" draggable="true" data-value="ยกระดับภาพลักษณ์แบรนด์"><span class="rank-text">✨ ยกระดับภาพลักษณ์ของแบรนด์ให้ทันสมัย</span><div class="rank-actions"><button type="button" class="rank-btn" onclick="addToPriority(this)">→</button></div></div>
+        </div>
+        <div class="option-other" style="margin-top:10px">
+          <label>+ เพิ่มอื่นๆ:</label>
+          <input type="text" id="c2-other" placeholder="พิมพ์แล้วกด Enter" onkeypress="addCustomOption(event,'c2-options')">
+        </div>
+      </div>
+      <div class="ranking-col">
+        <div class="ranking-col-title">🎯 อันดับความสำคัญ <span class="count" id="c2-count">0/3</span></div>
+        <div class="ranking-list" id="c2-priority" data-question="c2-priority">
+          <div class="priority-slot" data-rank="1"><span class="rank-num">1</span><span class="rank-text empty-hint" style="text-align:left;padding:0">อันดับ 1</span></div>
+          <div class="priority-slot" data-rank="2"><span class="rank-num">2</span><span class="rank-text empty-hint" style="text-align:left;padding:0">อันดับ 2</span></div>
+          <div class="priority-slot" data-rank="3"><span class="rank-num">3</span><span class="rank-text empty-hint" style="text-align:left;padding:0">อันดับ 3</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C3 -->
+  <div class="question">
+    <label class="q-label">C3. ระยะเวลาที่ท่านคาดว่าจะเริ่มนำ AI มาใช้</label>
+    <p class="q-hint">เลือก 1 ข้อ</p>
+    <div class="option-list" id="c3-list">
+      <label class="option"><input type="radio" name="c3" value="ภายใน 3 เดือน (เร่งด่วน)"><span class="option-text">⏰ ภายใน 3 เดือน (เร่งด่วน)</span></label>
+      <label class="option"><input type="radio" name="c3" value="ภายใน 3-6 เดือน"><span class="option-text">📅 ภายใน 3-6 เดือน</span></label>
+      <label class="option"><input type="radio" name="c3" value="ภายใน 6-12 เดือน"><span class="option-text">🗓️ ภายใน 6-12 เดือน</span></label>
+      <label class="option"><input type="radio" name="c3" value="มากกว่า 1 ปี / ยังศึกษา"><span class="option-text">🔍 มากกว่า 1 ปี / ยังอยู่ในช่วงศึกษา</span></label>
+    </div>
+  </div>
+</div>
+
+<!-- ============= SECTION D ============= -->
+<div class="section">
+  <span class="section-tag">ส่วน D</span>
+  <h2 class="section-title">Pain Point และฟีเจอร์ AI ที่สนใจ</h2>
+  <p class="section-desc">ปัญหาในองค์กร และโซลูชั่น AI ที่สนใจ — ส่วนที่สำคัญที่สุดในการออกแบบ Solution</p>
+
+  <!-- D1 -->
+  <div class="question">
+    <label class="q-label">D1. ปัญหาที่พบบ่อยในองค์กร</label>
+    <p class="q-hint">ติ๊กข้อที่ใช่ → เรียงลำดับความหนักหน่วง Top 3</p>
+    <div class="ranking-wrap">
+      <div class="ranking-col">
+        <div class="ranking-col-title">📋 ปัญหาที่พบ <span class="count" id="d1-total">10</span></div>
+        <div class="ranking-list" id="d1-options" data-question="d1">
+          <div class="rank-item" draggable="true" data-value="พนักงานเสียเวลากับงานเอกสาร / กรอกข้อมูลซ้ำๆ"><span class="rank-text">📝 พนักงานเสียเวลากับงานเอกสาร / กรอกข้อมูลซ้ำๆ</span><div class="rank-actions"><button type="button" class="rank-btn" onclick="addToPriority(this)">→</button></div></div>
+          <div class="rank-item" draggable="true" data-value="ข้อมูลกระจายหลายระบบ ค้นหาลำบาก"><span class="rank-text">🗂️ ข้อมูลกระจายอยู่หลายระบบ / หลายไฟล์ ค้นหาลำบาก</span><div class="rank-actions"><button type="button" class="rank-btn" onclick="addToPriority(this)">→</button></div></div>
+          <div class="rank-item" draggable="true" data-value="ลูกค้าถามคำถามเดิมๆ ต้องใช้คนตอบตลอด"><span class="rank-text">💬 ลูกค้าถามคำถามเดิมๆ ซ้ำๆ ต้องใช้คนตอบตลอด</span><div class="rank-actions"><button type="button" class="rank-btn" onclick="addToPriority(this)">→</button></div></div>
+          <div class="rank-item" draggable="true" data-value="ประสานงานระหว่างแผนกช้า ข้อมูลไม่เชื่อมกัน"><span class="rank-text">🔗 ประสานงานระหว่างแผนกช้า ข้อมูลไม่เชื่อมกัน</span><div class="rank-actions"><button type="button" class="rank-btn" onclick="addToPriority(this)">→</button></div></div>
+          <div class="rank-item" draggable="true" data-value="การตัดสินใจต้องรอรายงาน / ไม่มีข้อมูล Real-time"><span class="rank-text">⏳ การตัดสินใจต้องรอรายงาน / ไม่มีข้อมูล Real-time</span><div class="rank-actions"><button type="button" class="rank-btn" onclick="addToPriority(this)">→</button></div></div>
+          <div class="rank-item" draggable="true" data-value="คีย์ข้อมูลผิดพลาดบ่อย ต้องแก้ไขย้อนหลัง"><span class="rank-text">⚠️ คีย์ข้อมูลผิดพลาดบ่อย ต้องแก้ไขย้อนหลัง</span><div class="rank-actions"><button type="button" class="rank-btn" onclick="addToPriority(this)">→</button></div></div>
+          <div class="rank-item" draggable="true" data-value="ติดตามงาน / เอกสารค้างยาก ไม่มีระบบเตือน"><span class="rank-text">📌 ติดตามงาน / เอกสารค้างยาก ไม่มีระบบเตือนอัตโนมัติ</span><div class="rank-actions"><button type="button" class="rank-btn" onclick="addToPriority(this)">→</button></div></div>
+          <div class="rank-item" draggable="true" data-value="ขาดบุคลากรที่มีทักษะเฉพาะ"><span class="rank-text">👤 ขาดแคลนบุคลากรที่มีทักษะเฉพาะ</span><div class="rank-actions"><button type="button" class="rank-btn" onclick="addToPriority(this)">→</button></div></div>
+          <div class="rank-item" draggable="true" data-value="วิเคราะห์ข้อมูลลูกค้า / พฤติกรรมเชิงลึกไม่ได้"><span class="rank-text">📊 ไม่สามารถวิเคราะห์ข้อมูลลูกค้า / พฤติกรรมได้เชิงลึก</span><div class="rank-actions"><button type="button" class="rank-btn" onclick="addToPriority(this)">→</button></div></div>
+          <div class="rank-item" draggable="true" data-value="กังวลเรื่องความปลอดภัยข้อมูล AI"><span class="rank-text">🔒 กังวลเรื่องความปลอดภัยของข้อมูลเมื่อใช้ AI</span><div class="rank-actions"><button type="button" class="rank-btn" onclick="addToPriority(this)">→</button></div></div>
+        </div>
+        <div class="option-other" style="margin-top:10px">
+          <label>+ เพิ่มอื่นๆ:</label>
+          <input type="text" id="d1-other" placeholder="พิมพ์แล้วกด Enter" onkeypress="addCustomOption(event,'d1-options')">
+        </div>
+      </div>
+      <div class="ranking-col">
+        <div class="ranking-col-title">🎯 ลำดับความหนักหน่วง <span class="count" id="d1-count">0/3</span></div>
+        <div class="ranking-list" id="d1-priority" data-question="d1-priority">
+          <div class="priority-slot" data-rank="1"><span class="rank-num">1</span><span class="rank-text empty-hint" style="text-align:left;padding:0">หนักที่สุด</span></div>
+          <div class="priority-slot" data-rank="2"><span class="rank-num">2</span><span class="rank-text empty-hint" style="text-align:left;padding:0">อันดับ 2</span></div>
+          <div class="priority-slot" data-rank="3"><span class="rank-num">3</span><span class="rank-text empty-hint" style="text-align:left;padding:0">อันดับ 3</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D2 -->
+  <div class="question">
+    <label class="q-label">D2. รายละเอียด Pain Point และงานที่น่าจะมีวิธีดีกว่านี้</label>
+    <p class="q-hint">⚠️ <strong>กุญแจสำคัญในการออกแบบ Solution</strong> — โปรดระบุบริบท ผู้ได้รับผลกระทบ และเสียเวลา/เงินเท่าไหร่</p>
+
+    <div class="pain-block">
+      <div class="pain-label"><span class="pain-num">1</span>Pain Point อันดับ 1 (สำคัญที่สุด)</div>
+      <textarea id="d2-1" name="d2-1" class="textarea-input" placeholder="อธิบายปัญหา + บริบท + ใครได้รับผลกระทบ + เสียเวลา/เงินเท่าไหร่"></textarea>
+    </div>
+
+    <div class="pain-block">
+      <div class="pain-label"><span class="pain-num">2</span>Pain Point อันดับ 2</div>
+      <textarea id="d2-2" name="d2-2" class="textarea-input" placeholder="อธิบายปัญหา + บริบท + ใครได้รับผลกระทบ"></textarea>
+    </div>
+
+    <div class="pain-block">
+      <div class="pain-label"><span class="pain-num">3</span>Pain Point อันดับ 3</div>
+      <textarea id="d2-3" name="d2-3" class="textarea-input" placeholder="อธิบายปัญหา + บริบท + ใครได้รับผลกระทบ"></textarea>
+    </div>
+
+    <div class="pain-block special">
+      <div class="pain-label"><span class="pain-num">4</span>งานที่ท่านรู้สึกว่า "น่าจะมีวิธีที่ดีกว่านี้"</div>
+      <textarea id="d2-4" name="d2-4" class="textarea-input" placeholder="งานที่ยังไม่ได้ระบุเป็น Pain Point ชัดเจน แต่ท่านเชื่อว่าน่าจะมีวิธีทำที่ดีกว่า"></textarea>
+    </div>
+  </div>
+
+  <!-- D3 - 8 Categories Accordion -->
+  <div class="question">
+    <label class="q-label">D3. ฟีเจอร์ AI ที่สนใจ (8 ด้าน)</label>
+    <p class="q-hint">เลือกได้หลายข้อ ไม่ต้องเรียงลำดับ — คลิกแต่ละด้านเพื่อขยายดูตัวเลือก</p>
+    <div class="accordion-wrap" id="d3-accordion">
+      <!-- D3.1 เอกสารและการจัดการความรู้ -->
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span>📄 ด้านที่ 1: เอกสารและการจัดการความรู้</span>
+          <span class="acc-count" data-acc="d3-1">0 ข้อ</span>
+          <span class="accordion-icon">▶</span>
+        </div>
+        <div class="accordion-body">
+          <label class="option"><input type="checkbox" name="d3-1" value="AI สรุปและจัดระเบียบเอกสาร PDF/Word/YouTube/เว็บไซต์"><span class="option-text">AI ช่วยสรุปและจัดระเบียบเอกสารจำนวนมาก (PDF, Word, YouTube, เว็บไซต์)</span></label>
+          <label class="option"><input type="checkbox" name="d3-1" value="AI ค้นหาเอกสารในองค์กรด้วยภาษาธรรมชาติ อ้างอิงแหล่งที่มา"><span class="option-text">AI ค้นหาเอกสารในองค์กรด้วยภาษาธรรมชาติ อ้างอิงแหล่งที่มาได้</span></label>
+          <label class="option"><input type="checkbox" name="d3-1" value="AI จัดระเบียบและแยกหมวดหมู่ไฟล์อัตโนมัติ"><span class="option-text">AI จัดระเบียบและแยกหมวดหมู่ไฟล์อัตโนมัติ</span></label>
+          <label class="option"><input type="checkbox" name="d3-1" value="AI แปลงวิดีโอ/การประชุมเป็นสไลด์หรือรายงาน"><span class="option-text">AI แปลงวิดีโอ/การประชุมให้เป็นสไลด์หรือรายงานข้อความ</span></label>
+          <div class="option-other"><label>อื่นๆ:</label><input type="text" name="d3-1-other" placeholder="โปรดระบุ"></div>
+        </div>
+      </div>
+
+      <!-- D3.2 การขายและการตลาดดิจิทัล -->
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span>📢 ด้านที่ 2: การขายและการตลาดดิจิทัล</span>
+          <span class="acc-count" data-acc="d3-2">0 ข้อ</span>
+          <span class="accordion-icon">▶</span>
+        </div>
+        <div class="accordion-body">
+          <label class="option"><input type="checkbox" name="d3-2" value="AI วิเคราะห์ประสิทธิภาพโฆษณา (FB/Google/TikTok)"><span class="option-text">AI วิเคราะห์ประสิทธิภาพโฆษณา (Facebook, Google, TikTok) สรุปเป็นภาษาไทย</span></label>
+          <label class="option"><input type="checkbox" name="d3-2" value="AI ค้นหาเทรนด์ตลาดและ Keyword ภาษาธรรมชาติ"><span class="option-text">AI ค้นหาเทรนด์ตลาดและ Keyword ด้วยภาษาธรรมชาติ</span></label>
+          <label class="option"><input type="checkbox" name="d3-2" value="AI วิเคราะห์คู่แข่งและดึงข้อมูลจาก Social Media"><span class="option-text">AI วิเคราะห์คู่แข่งและดึงข้อมูลจาก Social Media อัตโนมัติ</span></label>
+          <label class="option"><input type="checkbox" name="d3-2" value="AI สร้างภาพโฆษณา แบนเนอร์ และคอนเทนต์"><span class="option-text">AI ช่วยสร้างภาพโฆษณา แบนเนอร์ และคอนเทนต์การตลาด</span></label>
+          <label class="option"><input type="checkbox" name="d3-2" value="AI ผลิตวิดีโอขายสินค้า End-to-End"><span class="option-text">AI ผลิตวิดีโอขายสินค้าแบบ End-to-End</span></label>
+          <div class="option-other"><label>อื่นๆ:</label><input type="text" name="d3-2-other" placeholder="โปรดระบุ"></div>
+        </div>
+      </div>
+
+      <!-- D3.3 บริการลูกค้าและการสื่อสาร -->
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span>💬 ด้านที่ 3: การบริการลูกค้าและการสื่อสาร</span>
+          <span class="acc-count" data-acc="d3-3">0 ข้อ</span>
+          <span class="accordion-icon">▶</span>
+        </div>
+        <div class="accordion-body">
+          <label class="option"><input type="checkbox" name="d3-3" value="AI Chatbot ตอบลูกค้า Facebook/LINE อัตโนมัติ"><span class="option-text">AI ช่วยตอบข้อความลูกค้าบน Facebook/LINE อัตโนมัติ</span></label>
+          <label class="option"><input type="checkbox" name="d3-3" value="AI ผู้ช่วยเฉพาะทางตอบคำถามตามบุคลิกองค์กร"><span class="option-text">AI ผู้ช่วยเฉพาะทางตอบคำถามตามบุคลิกและกฎขององค์กร</span></label>
+          <label class="option"><input type="checkbox" name="d3-3" value="AI แปลและสร้างซับไตเติ้ลหลายภาษา Real-time"><span class="option-text">AI แปลและสร้างซับไตเติ้ลหลายภาษาแบบ Real-time</span></label>
+          <label class="option"><input type="checkbox" name="d3-3" value="AI Agent Chatbot ตอบและดำเนินการได้"><span class="option-text">AI แชทบอทที่ทำงานได้ทั้งตอบคำถามและดำเนินการ (Agent AI)</span></label>
+          <div class="option-other"><label>อื่นๆ:</label><input type="text" name="d3-3-other" placeholder="โปรดระบุ"></div>
+        </div>
+      </div>
+
+      <!-- D3.4 ปฏิบัติการ ควบคุมคุณภาพ ความปลอดภัย -->
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span>🏭 ด้านที่ 4: ปฏิบัติการ ควบคุมคุณภาพ และความปลอดภัย</span>
+          <span class="acc-count" data-acc="d3-4">0 ข้อ</span>
+          <span class="accordion-icon">▶</span>
+        </div>
+        <div class="accordion-body">
+          <label class="option"><input type="checkbox" name="d3-4" value="AI ตรวจจับและติดตามวัตถุในวิดีโอ/CCTV Real-time"><span class="option-text">AI ตรวจจับและติดตามวัตถุในวิดีโอ/CCTV แบบ Real-time</span></label>
+          <label class="option"><input type="checkbox" name="d3-4" value="AI ตรวจสอบคุณภาพสินค้าจากภาพ (Visual QC)"><span class="option-text">AI ตรวจสอบคุณภาพสินค้า/ชิ้นงานจากภาพ (Visual Quality Control)</span></label>
+          <label class="option"><input type="checkbox" name="d3-4" value="AI แปลงวัตถุเป็นโมเดล 3 มิติจากภาพ"><span class="option-text">AI แยกแยะและแปลงวัตถุเป็นโมเดล 3 มิติจากภาพ</span></label>
+          <label class="option"><input type="checkbox" name="d3-4" value="ระบบความปลอดภัยอัตโนมัติจาก Computer Vision"><span class="option-text">ระบบความปลอดภัยอัตโนมัติจาก Computer Vision สำหรับโรงงาน/สถานที่</span></label>
+          <label class="option"><input type="checkbox" name="d3-4" value="ระบบ Cybersecurity Automation"><span class="option-text">ระบบ Cybersecurity Automation ตรวจจับช่องโหว่และป้องกันภัยคุกคาม</span></label>
+          <div class="option-other"><label>อื่นๆ:</label><input type="text" name="d3-4-other" placeholder="โปรดระบุ"></div>
+        </div>
+      </div>
+
+      <!-- D3.5 บัญชี การเงิน การลงทุน -->
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span>💰 ด้านที่ 5: บัญชี การเงิน และการลงทุน</span>
+          <span class="acc-count" data-acc="d3-5">0 ข้อ</span>
+          <span class="accordion-icon">▶</span>
+        </div>
+        <div class="accordion-body">
+          <label class="option"><input type="checkbox" name="d3-5" value="AI ช่วยบันทึกบัญชี Cash Flow Real-time"><span class="option-text">AI ช่วยบันทึกบัญชี แนะนำการลงรายการ และดู Cash Flow Real-time</span></label>
+          <label class="option"><input type="checkbox" name="d3-5" value="AI สร้าง Financial Models และวิเคราะห์งบใน Excel"><span class="option-text">AI สร้าง Financial Models และวิเคราะห์งบการเงินใน Excel</span></label>
+          <label class="option"><input type="checkbox" name="d3-5" value="AI วิเคราะห์พอร์ตการลงทุนและสร้าง Dashboard การเงิน"><span class="option-text">AI วิเคราะห์พอร์ตการลงทุนและสร้าง Dashboard เฉพาะการเงิน (หุ้น/ลงทุน)</span></label>
+          <label class="option"><input type="checkbox" name="d3-5" value="AI สรุปงบการเงิน P&L รายเดือน/ไตรมาส"><span class="option-text">AI สรุปงบการเงิน P&L จาก Excel/CSV รายเดือน/รายไตรมาส</span></label>
+          <div class="option-other"><label>อื่นๆ:</label><input type="text" name="d3-5-other" placeholder="โปรดระบุ"></div>
+        </div>
+      </div>
+
+      <!-- D3.6 Automation และ AI Agent -->
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span>🤖 ด้านที่ 6: Automation และ AI Agent (แรงงานดิจิทัล)</span>
+          <span class="acc-count" data-acc="d3-6">0 ข้อ</span>
+          <span class="accordion-icon">▶</span>
+        </div>
+        <div class="accordion-body">
+          <label class="option"><input type="checkbox" name="d3-6" value="AI Agent ควบคุมเบราว์เซอร์ทำงานอัตโนมัติ"><span class="option-text">AI Agent ควบคุมเบราว์เซอร์ทำงานอัตโนมัติ (กรอกฟอร์ม คลิก ดึงข้อมูล)</span></label>
+          <label class="option"><input type="checkbox" name="d3-6" value="AI Agent ควบคุมคอมพิวเตอร์ เปิดโปรแกรมแทนมนุษย์"><span class="option-text">AI Agent ควบคุมคอมพิวเตอร์ เปิดโปรแกรมและทำงานแทนมนุษย์</span></label>
+          <label class="option"><input type="checkbox" name="d3-6" value="AI Agent End-to-End ทำงานหลายขั้นตอน"><span class="option-text">AI Agent End-to-End ทำงานหลายขั้นตอนในกระบวนการเดียว</span></label>
+          <label class="option"><input type="checkbox" name="d3-6" value="AI เชื่อมต่อระบบในองค์กร (Database, Sheet, n8n)"><span class="option-text">AI เชื่อมต่อระบบภายในองค์กร (Database, Google Sheet, n8n) สร้าง Workflow</span></label>
+          <div class="option-other"><label>อื่นๆ:</label><input type="text" name="d3-6-other" placeholder="โปรดระบุ"></div>
+        </div>
+      </div>
+
+      <!-- D3.7 วิเคราะห์ข้อมูลและตัดสินใจ -->
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span>📊 ด้านที่ 7: วิเคราะห์ข้อมูลและตัดสินใจ (Data Analysis & BI)</span>
+          <span class="acc-count" data-acc="d3-7">0 ข้อ</span>
+          <span class="accordion-icon">▶</span>
+        </div>
+        <div class="accordion-body">
+          <label class="option"><input type="checkbox" name="d3-7" value="AI Deep Research จากหลายเว็บไซต์"><span class="option-text">AI ทำ Deep Research ค้นคว้าข้อมูลเชิงลึกจากหลายเว็บไซต์</span></label>
+          <label class="option"><input type="checkbox" name="d3-7" value="AI แปลงข้อมูลไม่มีโครงสร้าง (PDF, เว็บ) เป็นตาราง"><span class="option-text">AI แปลงข้อมูลไม่มีโครงสร้าง (PDF, เว็บ) เป็นข้อมูลตาราง</span></label>
+          <label class="option"><input type="checkbox" name="d3-7" value="AI วิเคราะห์ข้อมูลธุรกิจใน Spreadsheet"><span class="option-text">AI วิเคราะห์ข้อมูลธุรกิจใน Spreadsheet ด้วยภาษาธรรมชาติ (ยอดขาย/สต๊อก/HR)</span></label>
+          <label class="option"><input type="checkbox" name="d3-7" value="AI สร้าง Dashboard และ Visualization"><span class="option-text">AI สร้าง Dashboard และ Visualization จากข้อมูลธุรกิจ (KPI/ลูกค้า/ยอดขาย)</span></label>
+          <label class="option"><input type="checkbox" name="d3-7" value="AI Citation Mapping และวิเคราะห์งานวิจัย"><span class="option-text">AI Citation Mapping และวิเคราะห์งานวิจัย</span></label>
+          <div class="option-other"><label>อื่นๆ:</label><input type="text" name="d3-7-other" placeholder="โปรดระบุ"></div>
+        </div>
+      </div>
+
+      <!-- D3.8 AI เลขาผู้บริหาร -->
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span>🗓️ ด้านที่ 8: AI เลขาผู้บริหารและการบริหารเวลา</span>
+          <span class="acc-count" data-acc="d3-8">0 ข้อ</span>
+          <span class="accordion-icon">▶</span>
+        </div>
+        <div class="accordion-body">
+          <label class="option"><input type="checkbox" name="d3-8" value="AI ดึงข้อมูล Email/Calendar/Drive ตอบข้ามแอป"><span class="option-text">AI ดึงข้อมูลจาก Email/Calendar/Drive ตอบคำถามข้ามแอป</span></label>
+          <label class="option"><input type="checkbox" name="d3-8" value="AI เลขาจัดตารางนัด สรุปประชุม"><span class="option-text">AI เลขาจัดตารางนัด สรุปประชุม และเตรียมเอกสารประชุม</span></label>
+          <label class="option"><input type="checkbox" name="d3-8" value="AI Daily Briefing/เตือนงานค้างอัตโนมัติ"><span class="option-text">AI ตั้งเวลาส่งรายงาน/Daily Briefing/เตือนงานค้างอัตโนมัติ</span></label>
+          <label class="option"><input type="checkbox" name="d3-8" value="AI ช่วยงานผู้บริหาร: ร่างอีเมล นัดประชุม จัดไฟล์"><span class="option-text">AI ช่วยงานผู้บริหาร: ร่างอีเมล นัดประชุม จัดการไฟล์ในครั้งเดียว</span></label>
+          <div class="option-other"><label>อื่นๆ:</label><input type="text" name="d3-8-other" placeholder="โปรดระบุ"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============= SUBMIT ============= -->
+<div class="submit-section">
+  <button type="button" class="submit-btn" onclick="submitSurvey()">
+    🙏 ส่งแบบสอบถาม
+  </button>
+  <p style="font-size:13px;color:var(--text-light);margin-top:14px">
+    ทีมงาน One7 AI จะวิเคราะห์ข้อมูลและจัดเตรียมข้อเสนอ Solution ที่ตรงกับความต้องการ<br>
+    ก่อนนัดหมายเข้าพบภายใน 7 วันทำการ
+  </p>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <strong>One7 AI</strong> · AI Solutions for Enterprise<br>
+  <span style="opacity:.7">AI Health Check Survey · v3.0 · May 2026</span>
+</div>
+
+
+</div><!-- /surveyContainer -->
+
+<div class="container" id="successContainer">
+<!-- ============= SUCCESS PAGE ============= -->
+<div class="success-page" id="successPage">
+  <div class="success-icon">✓</div>
+  <h2 class="success-title">ส่งแบบสอบถามเรียบร้อย</h2>
+  <p class="success-desc">ขอบคุณที่สละเวลากรอกแบบสอบถาม One7 AI<br>ทีมของเราจะวิเคราะห์คำตอบและติดต่อกลับภายใน 3-5 วันทำการ เพื่อนัดหมายเข้าพบและนำเสนอ Solution ที่ตรงกับความต้องการของท่าน</p>
+  <div style="margin-top:32px;padding:20px;background:var(--bg);border-radius:12px;max-width:520px;margin-left:auto;margin-right:auto;text-align:left">
+    <div style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:8px">📋 ข้อมูลคำตอบของท่าน (สำหรับผู้ดูแลระบบ)</div>
+    <textarea id="resultJson" readonly style="width:100%;min-height:200px;padding:10px;font-family:monospace;font-size:11px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text-light);resize:vertical"></textarea>
+    <button type="button" onclick="copyJson()" style="margin-top:10px;padding:8px 16px;background:var(--teal);color:#fff;border:none;border-radius:8px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer">📋 Copy JSON</button>
+  </div>
+</div>
+
+<!-- iframe for form submission (bypass CORS) -->
+<iframe name="hiddenSubmitFrame" id="hiddenSubmitFrame" style="display:none"></iframe>
+
+<script>
+/* ============= ACCORDION ============= */
+function toggleAccordion(header){
+  header.classList.toggle('active');
+  const body = header.nextElementSibling;
+  body.classList.toggle('show');
+}
+
+/* ============= CHECKBOX VISUAL ============= */
+document.addEventListener('change', e => {
+  if(e.target.matches('.option input[type=checkbox], .option input[type=radio]')){
+    const opt = e.target.closest('.option');
+    if(e.target.type === 'radio'){
+      // Clear other selections in the same group
+      document.querySelectorAll(`input[name="${e.target.name}"]`).forEach(r => {
+        r.closest('.option').classList.remove('selected');
+      });
+    }
+    if(e.target.checked) opt.classList.add('selected');
+    else opt.classList.remove('selected');
+
+    // Update accordion count if applicable
+    if(e.target.name && e.target.name.startsWith('d3-')){
+      updateAccordionCount(e.target.name);
+    }
+  }
+});
+
+function updateAccordionCount(name){
+  const checkedCount = document.querySelectorAll(`input[name="${name}"]:checked`).length;
+  const otherInput = document.querySelector(`input[name="${name}-other"]`);
+  const otherCount = otherInput && otherInput.value.trim() ? 1 : 0;
+  const total = checkedCount + otherCount;
+  const countEl = document.querySelector(`.acc-count[data-acc="${name}"]`);
+  if(countEl){
+    countEl.textContent = total === 0 ? '0 ข้อ' : `${total} ข้อ`;
+    if(total > 0) countEl.classList.add('has-checked');
+    else countEl.classList.remove('has-checked');
+  }
+}
+
+// Watch "other" inputs for accordion D3
+document.querySelectorAll('input[name^="d3-"][name$="-other"]').forEach(inp => {
+  inp.addEventListener('input', () => {
+    const baseName = inp.name.replace('-other','');
+    updateAccordionCount(baseName);
+  });
+});
+
+/* ============= RANKING - DRAG AND DROP ============= */
+const rankingState = {
+  c1: {selected:[], priority:[null,null,null]},
+  c2: {selected:[], priority:[null,null,null]},
+  d1: {selected:[], priority:[null,null,null]}
+};
+
+function addToPriority(btn){
+  const item = btn.closest('.rank-item');
+  const value = item.dataset.value;
+  const text = item.querySelector('.rank-text').textContent;
+  const optionsList = item.parentElement;
+  const question = optionsList.dataset.question;
+  const state = rankingState[question];
+
+  if(!state) return;
+
+  // Already in priority?
+  if(state.priority.some(p => p && p.value === value)){
+    alert('รายการนี้อยู่ในอันดับแล้ว');
+    return;
+  }
+
+  // Find first empty slot
+  const emptyIdx = state.priority.findIndex(p => p === null);
+  if(emptyIdx === -1){
+    alert('เลือกครบ 3 อันดับแล้ว — ลบอันดับก่อนแล้วค่อยเพิ่มใหม่');
+    return;
+  }
+
+  state.priority[emptyIdx] = {value, text};
+  // Mark in options list
+  item.classList.add('in-priority');
+  item.querySelector('.rank-btn').textContent = '✓';
+  item.querySelector('.rank-btn').onclick = function(){ removeFromPriority(question, value); };
+
+  renderPriority(question);
+}
+
+function removeFromPriority(question, value){
+  const state = rankingState[question];
+  const idx = state.priority.findIndex(p => p && p.value === value);
+  if(idx === -1) return;
+
+  state.priority[idx] = null;
+  // Compact: shift remaining up
+  state.priority = state.priority.filter(p => p !== null);
+  while(state.priority.length < 3) state.priority.push(null);
+
+  // Reset button in options
+  const item = document.querySelector(`#${question}-options .rank-item[data-value="${CSS.escape(value)}"]`);
+  if(item){
+    item.classList.remove('in-priority');
+    const btn = item.querySelector('.rank-btn');
+    btn.textContent = '→';
+    btn.onclick = function(){ addToPriority(btn); };
+  }
+
+  renderPriority(question);
+}
+
+function renderPriority(question){
+  const state = rankingState[question];
+  const priorityList = document.getElementById(`${question}-priority`);
+  if(!priorityList) return;
+
+  const slots = priorityList.querySelectorAll('.priority-slot');
+  slots.forEach((slot, idx) => {
+    const item = state.priority[idx];
+    slot.innerHTML = `<span class="rank-num">${idx+1}</span>`;
+
+    if(item){
+      slot.classList.add('has-item');
+      slot.innerHTML += `<span class="rank-text" style="flex:1">${item.text}</span><button type="button" class="rank-btn" onclick="removeFromPriority('${question}','${item.value.replace(/'/g,"\\'")}')">✕</button>`;
+    } else {
+      slot.classList.remove('has-item');
+      const placeholder = idx === 0 ? 'อันดับ 1 (สำคัญที่สุด)' : `อันดับ ${idx+1}`;
+      slot.innerHTML += `<span class="rank-text empty-hint" style="text-align:left;padding:0">${placeholder}</span>`;
+    }
+  });
+
+  // Update counter
+  const filledCount = state.priority.filter(p => p !== null).length;
+  const counter = document.getElementById(`${question}-count`);
+  if(counter) counter.textContent = `${filledCount}/3`;
+}
+
+/* ============= DRAG AND DROP - Native HTML5 ============= */
+let draggedItem = null;
+
+document.addEventListener('dragstart', e => {
+  if(e.target.classList.contains('rank-item')){
+    draggedItem = e.target;
+    e.target.classList.add('dragging');
+    e.dataTransfer.effectAllowed = 'move';
+  }
+});
+
+document.addEventListener('dragend', e => {
+  if(e.target.classList.contains('rank-item')){
+    e.target.classList.remove('dragging');
+    document.querySelectorAll('.priority-slot').forEach(s => s.classList.remove('drop-target'));
+  }
+});
+
+document.addEventListener('dragover', e => {
+  const slot = e.target.closest('.priority-slot');
+  if(slot){
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    slot.classList.add('drop-target');
+  }
+});
+
+document.addEventListener('dragleave', e => {
+  const slot = e.target.closest('.priority-slot');
+  if(slot) slot.classList.remove('drop-target');
+});
+
+document.addEventListener('drop', e => {
+  const slot = e.target.closest('.priority-slot');
+  if(slot && draggedItem){
+    e.preventDefault();
+    slot.classList.remove('drop-target');
+
+    const optionsList = draggedItem.parentElement;
+    const question = optionsList.dataset.question;
+    const value = draggedItem.dataset.value;
+    const text = draggedItem.querySelector('.rank-text').textContent;
+    const rank = parseInt(slot.dataset.rank) - 1;
+    const state = rankingState[question];
+
+    if(!state) return;
+
+    // Already in priority? Skip
+    if(state.priority.some(p => p && p.value === value)){
+      return;
+    }
+
+    // Place in slot — overwrite if needed (push others down)
+    if(state.priority[rank] !== null){
+      // Shift down what's currently there
+      const removed = state.priority[rank];
+      // Find item in options and reset
+      const oldItem = document.querySelector(`#${question}-options .rank-item[data-value="${CSS.escape(removed.value)}"]`);
+      if(oldItem){
+        oldItem.classList.remove('in-priority');
+        const btn = oldItem.querySelector('.rank-btn');
+        btn.textContent = '→';
+        btn.onclick = function(){ addToPriority(btn); };
+      }
+    }
+
+    state.priority[rank] = {value, text};
+    draggedItem.classList.add('in-priority');
+    const btn = draggedItem.querySelector('.rank-btn');
+    btn.textContent = '✓';
+    btn.onclick = function(){ removeFromPriority(question, value); };
+    renderPriority(question);
+  }
+});
+
+/* ============= CUSTOM OPTIONS ============= */
+function addCustomOption(event, listId){
+  if(event.key !== 'Enter') return;
+  event.preventDefault();
+  const input = event.target;
+  const value = input.value.trim();
+  if(!value) return;
+
+  const list = document.getElementById(listId);
+  const question = list.dataset.question;
+  const counter = document.getElementById(`${question}-total`);
+
+  const newItem = document.createElement('div');
+  newItem.className = 'rank-item';
+  newItem.draggable = true;
+  newItem.dataset.value = value;
+  newItem.innerHTML = `<span class="rank-text">✏️ ${value} <em style="color:var(--text-light);font-size:11px">(เพิ่มเอง)</em></span><div class="rank-actions"><button type="button" class="rank-btn" onclick="addToPriority(this)">→</button></div>`;
+  list.appendChild(newItem);
+
+  if(counter){
+    counter.textContent = parseInt(counter.textContent) + 1;
+  }
+
+  input.value = '';
+}
+
+/* ============= COLLECT DATA ============= */
+function collectFormData(){
+  const data = {
+    timestamp: new Date().toISOString(),
+    a1: document.getElementById('a1').value.trim(),
+    a2: document.getElementById('a2').value.trim(),
+    a3: document.getElementById('a3').value.trim(),
+    a4: Array.from(document.querySelectorAll('input[name=a4]:checked')).map(c => c.value),
+    a4_other: document.getElementById('a4-other').value.trim(),
+    b1: (document.querySelector('input[name=b1]:checked') || {}).value || '',
+    b1_other: document.getElementById('b1-other').value.trim(),
+    b2: Array.from(document.querySelectorAll('input[name=b2]:checked')).map(c => c.value),
+    b2_other: document.getElementById('b2-other').value.trim(),
+    c1_priority: rankingState.c1.priority.filter(p => p !== null).map(p => p.value),
+    c2_priority: rankingState.c2.priority.filter(p => p !== null).map(p => p.value),
+    c3: (document.querySelector('input[name=c3]:checked') || {}).value || '',
+    d1_priority: rankingState.d1.priority.filter(p => p !== null).map(p => p.value),
+    d2_pain1: document.getElementById('d2-1').value.trim(),
+    d2_pain2: document.getElementById('d2-2').value.trim(),
+    d2_pain3: document.getElementById('d2-3').value.trim(),
+    d2_better: document.getElementById('d2-4').value.trim(),
+    d3: {}
+  };
+
+  // D3 — 8 categories
+  for(let i = 1; i <= 8; i++){
+    const checked = Array.from(document.querySelectorAll(`input[name=d3-${i}]:checked`)).map(c => c.value);
+    const other = (document.querySelector(`input[name=d3-${i}-other]`) || {}).value || '';
+    data.d3[`d3_${i}`] = {selected: checked, other: other.trim()};
+  }
+
+  return data;
+}
+
+/* ============= VALIDATION ============= */
+function validateForm(){
+  const a3 = document.getElementById('a3').value.trim();
+  if(!a3){
+    alert('⚠️ กรุณาระบุชื่อบริษัท/องค์กร (ข้อ A3)');
+    document.getElementById('a3').focus();
+    document.getElementById('a3').scrollIntoView({behavior:'smooth', block:'center'});
+    return false;
+  }
+  return true;
+}
+
+/* ============= SUBMIT ============= */
+function submitSurvey(){
+  if(!validateForm()) return;
+
+  const data = collectFormData();
+
+  // Display in success page
+  document.getElementById('surveyContainer').style.display = 'none';
+
+  const successPage = document.getElementById('successPage');
+  successPage.style.display = 'block';
+  document.getElementById('resultJson').value = JSON.stringify(data, null, 2);
+
+  // Scroll to top
+  window.scrollTo({top:0, behavior:'smooth'});
+
+  // OPTIONAL: Submit to Google Apps Script via iframe
+  // Uncomment and fill in the URL when ready:
+  /*
+  const APPS_SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+  const form = document.createElement('form');
+  form.method = 'POST';
+  form.action = APPS_SCRIPT_URL;
+  form.target = 'hiddenSubmitFrame';
+  const input = document.createElement('input');
+  input.type = 'hidden';
+  input.name = 'data';
+  input.value = JSON.stringify(data);
+  form.appendChild(input);
+  document.body.appendChild(form);
+  form.submit();
+  setTimeout(()=> document.body.removeChild(form), 1000);
+  */
+}
+
+/* ============= COPY JSON ============= */
+function copyJson(){
+  const ta = document.getElementById('resultJson');
+  ta.select();
+  document.execCommand('copy');
+  alert('✓ คัดลอกข้อมูล JSON เรียบร้อย');
+}
+
+/* ============= INIT ============= */
+document.addEventListener('DOMContentLoaded', () => {
+  // Make initial render of priority slots
+  ['c1','c2','d1'].forEach(q => renderPriority(q));
+});
+</script>
+</div><!-- /successContainer -->
+</body>
+</html>
